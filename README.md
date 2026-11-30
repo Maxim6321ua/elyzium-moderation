@@ -1,67 +1,57 @@
 # Moderation — Elyzium
 
+**English** · [Українська](README.uk.md)
+
 Ban, mute, warn, kick, teleport, freeze, vanish and a player report / bug report system.
-
-> 🇺🇦 Модерація (бан, мут, варн, кік, телепорт, заморозка, невидимість) і система репортів
-
-Part of the **Elyzium Network** plugin set by Timoxa Craft Studio (Minecraft Bedrock, [Endstone](https://github.com/EndstoneMC/endstone)).
 
 ## Features
 - Moderator panel
 - Reports with location, comments and notifications
 
-## Install
-1. Download `endstone_moderation-1.0.0-py3-none-any.whl` from the latest **Release** of this repo.
-2. Put the `.whl` file into the `plugins/` folder of your Endstone server.
-3. Restart the server. The config appears in `plugins/moderation/config.toml` (the plugin data folder) on first start.
+## Installation
+1. Open **Releases** on the right and download **`endstone_moderation-1.0.0-py3-none-any.whl`** from the latest release.
+2. Copy the `.whl` file into the `plugins/` folder of your [Endstone](https://github.com/EndstoneMC/endstone) server.
+3. Restart the server. In the console you should see `Enabling moderation`.
 
-Requirements: Endstone 0.11+, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
+**Requirements:** Endstone 0.11 or newer, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
 
-### Works with
-- elyzium-ranks (optional, extra features)
+### Other Elyzium plugins
+- **elyzium-ranks** — optional, enables extra features
 
 ## Commands
-- `/report`
-- `/report <player: str> <reason: message>`
-- `/mod`
-- `/mod ban <player: str> [duration: str] [reason: message]`
-- `/mod unban <player: str>`
-- `/mod kick <player: str> [reason: message]`
-- `/mod mute <player: str> [duration: str] [reason: message]`
-- `/mod unmute <player: str>`
-- `/mod warn <player: str> [reason: message]`
-- `/mod tp <player: str>`
-- `/mod tphere <player: str>`
-- `/mod freeze <player: str>`
-- `/mod vanish`
-- `/mod history <player: str>`
-- `/mod reports`
+| Command | What it does | Usage |
+|---|---|---|
+| `/report` | Report a player or a bug | `/report`<br>`/report <player: str> <reason: message>` |
+| `/mod` | Moderator panel | `/mod`<br>`/mod ban <player: str> [duration: str] [reason: message]`<br>`/mod unban <player: str>`<br>`/mod kick <player: str> [reason: message]`<br>`/mod mute <player: str> [duration: str] [reason: message]`<br>`/mod unmute <player: str>`<br>`/mod warn <player: str> [reason: message]`<br>`/mod tp <player: str>`<br>`/mod tphere <player: str>`<br>`/mod freeze <player: str>`<br>`/mod vanish`<br>`/mod history <player: str>`<br>`/mod reports` |
 
 ## Permissions
-| Permission | Description | Default |
+| Permission | Gives | Default |
 |---|---|---|
-| `moderation.report` | Подавати скарги | True |
-| `moderation.use` | Відкривати панель модератора | False |
-| `moderation.ban` | Бан і розбан | False |
-| `moderation.kick` | Кік | False |
-| `moderation.mute` | Мут і розмут | False |
-| `moderation.warn` | Попередження | False |
-| `moderation.tp` | Телепорт до гравців | False |
-| `moderation.freeze` | Заморозка гравців | False |
-| `moderation.vanish` | Невидимість | False |
-| `moderation.reports` | Перегляд і обробка репортів | False |
-| `moderation.admin` | Усі права модерації, включно з модерацією персоналу | False |
+| `moderation.report` | Send reports | everyone |
+| `moderation.use` | Open the moderator panel | nobody (grant it) |
+| `moderation.ban` | Ban and unban | nobody (grant it) |
+| `moderation.kick` | Kick | nobody (grant it) |
+| `moderation.mute` | Mute and unmute | nobody (grant it) |
+| `moderation.warn` | Warnings | nobody (grant it) |
+| `moderation.tp` | Teleport to players | nobody (grant it) |
+| `moderation.freeze` | Freeze players | nobody (grant it) |
+| `moderation.vanish` | Vanish | nobody (grant it) |
+| `moderation.reports` | View and handle reports | nobody (grant it) |
+| `moderation.admin` | All moderation rights, including moderating staff | nobody (grant it) |
+
+Grant permissions with any permission plugin (on Elyzium: [elyzium-ranks](https://github.com/Maxim6321ua/elyzium-ranks), `/rank`).
+
+## Configuration
+The default config is `src/endstone_moderation/config.toml`; on first start it is copied to `plugins/moderation/config.toml` in the server folder (edit it there, then restart). Comments in the file are in Ukrainian. Top-level sections/options: `database`, `reports`, `messages`.
 
 ## Languages
-Texts are lang keys `ely.*`: Ukrainian for players whose game is in Ukrainian, English for everyone else. Server-side texts come from the bundled `lang.json`; forms and chat texts sent as translatable keys need the **Elyzium Texts** resource pack (repo `elyzium-i18n`, or the `elyzium-leaderboards-pack` RP).
+Every text is a lang key `ely.*`: players whose game is in Ukrainian see Ukrainian, everyone else sees English. Server-side texts use the `lang.json` bundled in the wheel. Forms and translatable chat messages are translated by the client, so install the **Elyzium Texts** resource pack from [elyzium-i18n](https://github.com/Maxim6321ua/elyzium-i18n) (without it players see raw keys like `ely.arena.title`).
 
-
-## Build from source
+## Building from source
 ```bash
 pip install build
-python -m build --wheel
+python -m build --wheel   # the wheel appears in dist/
 ```
-The wheel is written to `dist/`.
 
 ---
-Private repository of Timoxa Craft Studio. Version 1.0.0.
+Private repository of Timoxa Craft Studio (TCS). Part of the Elyzium Network plugin set.
